@@ -4141,7 +4141,14 @@ img.u-pull-left {
     color          : var(--color-1-dark);
 }
 
+.cert-row__list {
+    display   : flex;
+    flex-wrap : wrap;
+    gap       : 1.6rem 4.8rem;
+}
+
 .cert-row__link {
+    margin-bottom  : 0;
     border-bottom  : none;
     font-family    : var(--font-2);
     font-size      : var(--text-lg);
@@ -4158,8 +4165,8 @@ img.u-pull-left {
     color          : var(--color-text-light);
 }
 
-.cert-row__link:hover,
-.cert-row__link:focus {
+a.cert-row__link:hover,
+a.cert-row__link:focus {
     color : var(--color-1-dark);
 }
 
