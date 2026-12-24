@@ -3223,11 +3223,13 @@ img.u-pull-left {
     line-height    : 1.0998;
     letter-spacing : -.01em;
     margin-top     : 0;
+    margin-bottom  : 0;
     color          : white;
+    text-shadow    : 0 6px 24px rgba(0, 0, 0, .28);
 }
 
 .s-intro__text h3 span {
-    color : var(--color-2-light);
+    color : inherit;
 }
 
 .s-intro__text-huge {
@@ -3243,15 +3245,26 @@ img.u-pull-left {
 /* --------------------------------------------------------------------
  * ## intro bg
  * -------------------------------------------------------------------- */
+.s-intro__kicker {
+    margin-top     : 1.2rem;
+    font-family    : var(--font-1);
+    font-size      : var(--text-sm);
+    font-weight    : 500;
+    letter-spacing : .16em;
+    text-transform : uppercase;
+    color          : rgba(255, 255, 255, .88);
+    text-shadow    : 0 6px 24px rgba(0, 0, 0, .28);
+}
+
 .s-intro__bg {
-    aspect-ratio        : 1/1;
-    width               : 100%;
-    background-color    : var(--color-gray-4);
-    background-image    : url(../images/ziggy-bg.jpg);
-    background-repeat   : no-repeat;
-    /* background-position : center; */
-    background-size     : cover;
-    position            : relative;
+    aspect-ratio          : 1/1;
+    width                 : 100%;
+    background-color      : var(--color-gray-4);
+    background-image      : url(../images/ziggy-bg.jpg);
+    background-repeat     : no-repeat;
+    background-position   : center 18%;
+    background-size       : cover;
+    position              : relative;
 }
 
 .s-intro__bg::after {
@@ -3264,9 +3277,9 @@ img.u-pull-left {
     bottom         : 0;
     width          : 100%;
     height         : 100%;
-    background     : linear-gradient(180deg, black 5%, rgba(0, 0, 0, 0) 100%);
+    background     : linear-gradient(180deg, rgba(0, 0, 0, .4) 0%, rgba(0, 0, 0, .08) 32%, rgba(0, 0, 0, 0) 58%);
     pointer-events : none;
-    opacity        : .12;
+    opacity        : 1;
 }
 
 /* ------------------------------------------------------------------- 
@@ -3677,12 +3690,22 @@ img.u-pull-left {
     display : none;
 }
 
+.folio-item__excerpt {
+    margin-top    : 0.8rem;
+    margin-bottom : 0;
+    font-size     : calc(var(--text-size) * 0.8947);
+    line-height   : 1.55;
+    color         : var(--color-text-light);
+}
+
 /* thumbnail
  */
 .folio-item__thumb a {
-    display  : block;
-    position : relative;
-    overflow : hidden;
+    display       : block;
+    position      : relative;
+    overflow      : hidden;
+    aspect-ratio  : 16 / 9;
+    background    : var(--color-gray-3);
 }
 
 .folio-item__thumb a::before {
@@ -3727,6 +3750,9 @@ img.u-pull-left {
 }
 
 .folio-item__thumb img {
+    width          : 100%;
+    height         : 100%;
+    object-fit     : cover;
     vertical-align : bottom;
     margin-bottom  : 0;
     transition     : all, 0.5s cubic-bezier(0.215, 0.61, 0.355, 1);
@@ -4024,5 +4050,154 @@ img.u-pull-left {
     .ss-go-top svg {
         height : 1.6rem;
         width  : 1.6rem;
+    }
+}
+
+
+/* ===================================================================
+ * # PORTFOLIO REFRESH
+ * Extra layout for about highlights, skill chips, and certs.
+ * Keep the original Augustine type, color, and spacing.
+ * ------------------------------------------------------------------- */
+
+.about-copy {
+    margin-top    : var(--vspace-0_75);
+    margin-bottom : 0;
+    color         : var(--color-text);
+}
+
+.badge-current {
+    display        : inline-block;
+    margin-left    : 0.8rem;
+    padding        : 0.15em 0.7em 0.2em;
+    border         : 1px solid var(--color-1);
+    border-radius  : 999px;
+    vertical-align : middle;
+    font-family    : var(--font-1);
+    font-size      : 1.1rem;
+    font-weight    : 600;
+    letter-spacing : .14em;
+    text-transform : uppercase;
+    color          : var(--color-1-dark);
+}
+
+.skill-groups {
+    margin-top : var(--vspace-2);
+}
+
+.skill-group {
+    margin-bottom : var(--vspace-1_25);
+}
+
+.skill-group__title {
+    margin-bottom  : 1.2rem;
+    font-family    : var(--font-1);
+    font-size      : var(--text-sm);
+    font-weight    : 600;
+    letter-spacing : .18em;
+    text-transform : uppercase;
+    color          : var(--color-1-dark);
+}
+
+.skill-chips {
+    display     : flex;
+    flex-wrap   : wrap;
+    gap         : 0.8rem;
+    margin      : 0;
+    padding     : 0;
+    list-style  : none;
+}
+
+.skill-chips li {
+    margin         : 0;
+    padding        : 0.7rem 1.4rem;
+    border         : 1px solid rgba(45, 35, 39, 0.12);
+    background     : rgba(255, 255, 255, 0.45);
+    font-family    : var(--font-1);
+    font-size      : calc(var(--text-size) * 0.7895);
+    font-weight    : 500;
+    letter-spacing : .04em;
+    color          : var(--color-text-dark);
+}
+
+.cert-row {
+    display        : flex;
+    flex-wrap      : wrap;
+    gap            : 1.6rem;
+    align-items    : baseline;
+    margin-top     : var(--vspace-1);
+    padding-top    : var(--vspace-1_25);
+    border-top     : 1px solid var(--color-border);
+}
+
+.cert-row__label {
+    margin-bottom  : 0;
+    font-family    : var(--font-1);
+    font-size      : var(--text-sm);
+    font-weight    : 600;
+    letter-spacing : .18em;
+    text-transform : uppercase;
+    color          : var(--color-1-dark);
+}
+
+.cert-row__list {
+    display   : flex;
+    flex-wrap : wrap;
+    gap       : 1.6rem 4.8rem;
+}
+
+.cert-row__link {
+    margin-bottom  : 0;
+    border-bottom  : none;
+    font-family    : var(--font-2);
+    font-size      : var(--text-lg);
+    color          : var(--color-text-dark);
+}
+
+.cert-row__link span {
+    display        : block;
+    margin-top     : 0.3rem;
+    font-family    : var(--font-1);
+    font-size      : calc(var(--text-size) * 0.7368);
+    letter-spacing : .08em;
+    text-transform : uppercase;
+    color          : var(--color-text-light);
+}
+
+a.cert-row__link:hover,
+a.cert-row__link:focus {
+    color : var(--color-1-dark);
+}
+
+@media screen and (max-width: 800px) {
+    .s-intro__kicker {
+        font-size : 1.2rem;
+    }
+
+    /* keep the headline and role line off the face on small screens */
+    .s-intro__text {
+        display        : flex;
+        flex-direction : column;
+        height         : 100%;
+        padding-bottom : 2rem;
+    }
+
+    .s-intro__text h3 {
+        margin-top : auto;
+    }
+
+    .s-intro__kicker {
+        margin-bottom  : 0;
+        padding        : 0 1.6rem;
+        letter-spacing : .08em;
+        line-height    : 1.6;
+    }
+
+    .s-intro__kicker span {
+        display : inline-block;
+    }
+
+    .s-intro__bg::after {
+        background : linear-gradient(180deg, rgba(0, 0, 0, .3) 0%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .6) 100%);
     }
 }
