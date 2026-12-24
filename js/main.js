@@ -19,7 +19,7 @@
     .add({
         targets: '#loader',
         opacity: 0,
-        duration: 1000,
+        duration: 200,
         begin: function(anim) {
             window.scrollTo(0, 0);
         }
@@ -27,6 +27,7 @@
     .add({
         targets: '#preloader',
         opacity: 0,
+        duration: 300,
         complete: function(anim) {
             document.querySelector("#preloader").style.visibility = "hidden";
             document.querySelector("#preloader").style.display = "none";
@@ -35,19 +36,21 @@
     .add({
         targets: '.s-header',
         translateY: [-100, 0],
-        opacity: [0, 1]
+        opacity: [0, 1],
+        duration: 500
     }, '-=200')
     .add({
         targets: '.s-intro__bg',
         opacity: [0, 1],
-        duration: 1000,
-    })
+        duration: 500,
+    }, '-=400')
     .add({
         targets: ['.animate-on-load'],
-        translateY: [100, 0],
+        translateY: [40, 0],
         opacity: [0, 1],
-        delay: anime.stagger(400)
-    });
+        duration: 500,
+        delay: anime.stagger(80)
+    }, '-=300');
 
 
 
@@ -206,21 +209,19 @@
         const blocks = document.querySelectorAll('[data-animate-block]');
 
         window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('resize', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
 
         function animateOnScroll() {
-
-            let scrollY = window.pageYOffset;
 
             blocks.forEach(function(current) {
 
                 const viewportHeight = window.innerHeight;
-                const triggerTop = (current.offsetTop + (viewportHeight * .1)) - viewportHeight;
-                const blockHeight = current.offsetHeight;
-                const blockSpace = triggerTop + blockHeight;
-                const inView = scrollY > triggerTop && scrollY <= blockSpace;
+                // also true once a block is above the viewport, so fast scrolling never leaves it hidden
+                const isReached = current.getBoundingClientRect().top < viewportHeight * .9;
                 const isAnimated = current.classList.contains('ss-animated');
 
-                if (inView && (!isAnimated)) {
+                if (isReached && (!isAnimated)) {
 
                     anime({
                         targets: current.querySelectorAll('[data-animate-el]'),

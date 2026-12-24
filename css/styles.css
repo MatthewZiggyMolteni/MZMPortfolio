@@ -3229,7 +3229,7 @@ img.u-pull-left {
 }
 
 .s-intro__text h3 span {
-    color : var(--color-2-light);
+    color : inherit;
 }
 
 .s-intro__text-huge {
@@ -4067,36 +4067,6 @@ img.u-pull-left {
     color         : var(--color-text);
 }
 
-.about-highlights {
-    margin-top     : var(--vspace-2_5);
-    padding-top    : var(--vspace-1_5);
-    border-top     : 1px solid var(--color-border);
-}
-
-.about-highlights__label {
-    margin-bottom  : 0.4rem;
-    font-family    : var(--font-1);
-    font-size      : var(--text-sm);
-    font-weight    : 500;
-    letter-spacing : .18em;
-    text-transform : uppercase;
-    color          : var(--color-1-dark);
-}
-
-.about-highlights__value {
-    margin-bottom : 0.2rem;
-    font-family   : var(--font-2);
-    font-size     : var(--text-xl);
-    line-height   : 1.15;
-    color         : var(--color-text-dark);
-}
-
-.about-highlights__meta {
-    margin-bottom : var(--vspace-1);
-    font-size     : calc(var(--text-size) * 0.8421);
-    color         : var(--color-text-light);
-}
-
 .badge-current {
     display        : inline-block;
     margin-left    : 0.8rem;
@@ -4198,7 +4168,30 @@ img.u-pull-left {
         font-size : 1.2rem;
     }
 
-    .about-highlights__value {
-        font-size : var(--text-lg);
+    /* keep the headline and role line off the face on small screens */
+    .s-intro__text {
+        display        : flex;
+        flex-direction : column;
+        height         : 100%;
+        padding-bottom : 2rem;
+    }
+
+    .s-intro__text h3 {
+        margin-top : auto;
+    }
+
+    .s-intro__kicker {
+        margin-bottom  : 0;
+        padding        : 0 1.6rem;
+        letter-spacing : .08em;
+        line-height    : 1.6;
+    }
+
+    .s-intro__kicker span {
+        display : inline-block;
+    }
+
+    .s-intro__bg::after {
+        background : linear-gradient(180deg, rgba(0, 0, 0, .3) 0%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .6) 100%);
     }
 }
